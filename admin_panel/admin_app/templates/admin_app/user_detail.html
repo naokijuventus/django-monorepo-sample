@@ -1,0 +1,29 @@
+{% extends "admin_app/base.html" %}
+{% block title %}{{ user.display_name }}{% endblock %}
+{% block content %}
+<h1>{{ user.display_name }}</h1>
+<dl class="info-grid">
+    <dt>ユーザーID</dt><dd>{{ user.user_id }}</dd>
+    <dt>メール</dt><dd>{{ user.email|default:"-" }}</dd>
+    <dt>電話番号</dt><dd>{{ user.phone_number|default:"-" }}</dd>
+    <dt>登録日</dt><dd>{{ user.created_at|date:"Y/m/d H:i" }}</dd>
+</dl>
+<a href="{% url 'admin_user_edit' user.pk %}" class="btn">編集</a>
+<a href="{% url 'admin_user_deactivate' user.pk %}" class="btn btn-danger">無効化</a>
+<h2 style="margin-top: 30px;">問い合わせ履歴</h2>
+<table>
+    <thead><tr><th>件名</th><th>ステータス</th><th>対応者</th><th>受付日時</th></tr></thead>
+    <tbody>
+        {% for inq in inquiries %}
+        <tr>
+            <td><a href="{% url 'inquiry_detail' inq.pk %}">{{ inq.subject }}</a></td>
+            <td class="status-{{ inq.status }}">{{ inq.get_status_display }}</td>
+            <td>{{ inq.operator_name|default:"-" }}</td>
+            <td>{{ inq.created_at|date:"Y/m/d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="4">問い合わせがありません</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

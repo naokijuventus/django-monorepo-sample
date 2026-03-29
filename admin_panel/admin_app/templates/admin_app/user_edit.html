@@ -1,0 +1,12 @@
+{% extends "admin_app/base.html" %}
+{% block title %}ユーザー編集{% endblock %}
+{% block content %}
+<h1>ユーザー編集: {{ user.display_name }}</h1>
+<form method="post">
+    {% csrf_token %}
+    <label>表示名</label><input type="text" name="display_name" value="{{ user.display_name }}" required>
+    <label>メールアドレス</label><input type="email" name="email" value="{{ user.email }}">
+    <label>電話番号</label><input type="text" name="phone_number" value="{{ user.phone_number }}">
+    <button type="submit" class="btn">保存</button>
+</form>
+{% endblock %}

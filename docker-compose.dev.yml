@@ -1,0 +1,18 @@
+services:
+  db:
+    image: postgres:14
+    environment:
+      POSTGRES_DB: monorepo_sample
+      POSTGRES_USER: monorepo_user
+      POSTGRES_PASSWORD: monorepo_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - dev-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monorepo_user -d monorepo_sample"]
+      interval: 5s
+      retries: 5
+
+volumes:
+  dev-pgdata:

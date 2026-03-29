@@ -1,0 +1,16 @@
+{% extends "webapp_app/base.html" %}
+{% block title %}新規投稿{% endblock %}
+{% block content %}
+<h1>新規投稿</h1>
+<form method="post">
+    {% csrf_token %}
+    <label>投稿者</label>
+    <select name="user_id" required>
+        <option value="">選択してください</option>
+        {% for user in users %}<option value="{{ user.pk }}">{{ user.display_name }}</option>{% endfor %}
+    </select>
+    <label>タイトル</label><input type="text" name="title" required>
+    <label>本文</label><textarea name="body" rows="5" required></textarea>
+    <button type="submit" class="btn">投稿</button>
+</form>
+{% endblock %}

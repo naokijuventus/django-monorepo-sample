@@ -1,0 +1,24 @@
+{% extends "admin_app/base.html" %}
+{% block title %}ユーザー管理{% endblock %}
+{% block content %}
+<h1>ユーザー管理</h1>
+<form class="search-form" method="get">
+    <input type="text" name="q" value="{{ query }}" placeholder="表示名で検索...">
+    <button type="submit" class="btn">検索</button>
+</form>
+<table>
+    <thead><tr><th>ID</th><th>ユーザーID</th><th>表示名</th><th>メール</th><th>電話番号</th><th>操作</th></tr></thead>
+    <tbody>
+        {% for user in users %}
+        <tr>
+            <td>{{ user.pk }}</td><td>{{ user.user_id }}</td>
+            <td><a href="{% url 'admin_user_detail' user.pk %}">{{ user.display_name }}</a></td>
+            <td>{{ user.email }}</td><td>{{ user.phone_number }}</td>
+            <td><a href="{% url 'admin_user_edit' user.pk %}" class="btn">編集</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="6">ユーザーがいません</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

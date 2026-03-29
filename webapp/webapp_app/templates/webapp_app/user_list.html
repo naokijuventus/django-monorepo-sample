@@ -1,0 +1,16 @@
+{% extends "webapp_app/base.html" %}
+{% block title %}ユーザー一覧{% endblock %}
+{% block content %}
+<h1>ユーザー一覧</h1>
+<a href="{% url 'user_create' %}" class="btn">ユーザー登録</a>
+<table>
+    <thead><tr><th>ID</th><th>ユーザーID</th><th>表示名</th><th>メール</th><th>電話番号</th></tr></thead>
+    <tbody>
+        {% for user in users %}
+        <tr><td>{{ user.pk }}</td><td>{{ user.user_id }}</td><td>{{ user.display_name }}</td><td>{{ user.email }}</td><td>{{ user.phone_number }}</td></tr>
+        {% empty %}
+        <tr><td colspan="5">ユーザーがいません</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

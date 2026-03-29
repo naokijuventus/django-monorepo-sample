@@ -1,0 +1,16 @@
+{% extends "admin_app/base.html" %}
+{% block title %}問い合わせ登録{% endblock %}
+{% block content %}
+<h1>問い合わせ登録</h1>
+<form method="post">
+    {% csrf_token %}
+    <label>ユーザー</label>
+    <select name="user_id" required>
+        <option value="">選択してください</option>
+        {% for user in users %}<option value="{{ user.pk }}">{{ user.display_name }}（{{ user.user_id }}）</option>{% endfor %}
+    </select>
+    <label>件名</label><input type="text" name="subject" required>
+    <label>問い合わせ内容</label><textarea name="body" rows="5" required></textarea>
+    <button type="submit" class="btn">登録</button>
+</form>
+{% endblock %}

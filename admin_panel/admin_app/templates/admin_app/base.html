@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}管理画面{% endblock %}</title>
+    <style>
+        body { font-family: sans-serif; max-width: 960px; margin: 40px auto; padding: 0 20px; }
+        nav { margin-bottom: 20px; padding: 10px; background: #2c3e50; border-radius: 4px; }
+        nav a { margin-right: 15px; text-decoration: none; color: #ecf0f1; }
+        h1 { color: #2c3e50; }
+        table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #34495e; color: #fff; }
+        .btn { display: inline-block; padding: 8px 16px; background: #2c3e50; color: #fff;
+               text-decoration: none; border-radius: 4px; border: none; cursor: pointer; }
+        .btn:hover { background: #1a252f; }
+        .btn-danger { background: #e74c3c; }
+        .btn-success { background: #27ae60; }
+        .status-open { color: #e74c3c; font-weight: bold; }
+        .status-in_progress { color: #f39c12; font-weight: bold; }
+        .status-resolved { color: #27ae60; font-weight: bold; }
+        .status-closed { color: #95a5a6; }
+        form label { display: block; margin-top: 10px; font-weight: bold; }
+        form input, form textarea, form select {
+            width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box;
+            border: 1px solid #ccc; border-radius: 4px; }
+        form button { margin-top: 15px; }
+        .search-form { display: flex; gap: 10px; margin-bottom: 15px; }
+        .search-form input { flex: 1; }
+        .info-grid { display: grid; grid-template-columns: 150px 1fr; gap: 8px; margin: 15px 0; }
+        .info-grid dt { font-weight: bold; color: #555; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'admin_user_list' %}">ユーザー管理</a>
+        <a href="{% url 'inquiry_list' %}">問い合わせ管理</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,8 @@
+{% extends "admin_app/base.html" %}
+{% block title %}ユーザー無効化{% endblock %}
+{% block content %}
+<h1>ユーザーを無効化しますか？</h1>
+<p>「{{ user.display_name }}（{{ user.user_id }}）」を無効化します。</p>
+<form method="post">{% csrf_token %}<button type="submit" class="btn btn-danger">無効化する</button></form>
+<a href="{% url 'admin_user_detail' user.pk %}">← キャンセル</a>
+{% endblock %}

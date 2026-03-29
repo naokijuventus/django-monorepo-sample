@@ -1,0 +1,13 @@
+{% extends "webapp_app/base.html" %}
+{% block title %}ユーザー登録{% endblock %}
+{% block content %}
+<h1>ユーザー登録</h1>
+<form method="post">
+    {% csrf_token %}
+    <label>ユーザーID</label><input type="text" name="user_id" required>
+    <label>表示名</label><input type="text" name="display_name" required>
+    <label>メールアドレス</label><input type="email" name="email">
+    <label>電話番号</label><input type="text" name="phone_number">
+    <button type="submit" class="btn">登録</button>
+</form>
+{% endblock %}

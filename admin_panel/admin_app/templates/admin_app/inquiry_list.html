@@ -1,0 +1,28 @@
+{% extends "admin_app/base.html" %}
+{% block title %}問い合わせ管理{% endblock %}
+{% block content %}
+<h1>問い合わせ管理</h1>
+<div style="margin-bottom: 15px;">
+    <a href="{% url 'inquiry_create' %}" class="btn">新規登録</a>
+    <span style="margin-left: 20px;">
+        フィルタ: <a href="{% url 'inquiry_list' %}">全て</a>
+        {% for value, label in status_choices %} | <a href="?status={{ value }}">{{ label }}</a>{% endfor %}
+    </span>
+</div>
+<table>
+    <thead><tr><th>件名</th><th>ユーザー</th><th>ステータス</th><th>対応者</th><th>受付日時</th></tr></thead>
+    <tbody>
+        {% for inq in inquiries %}
+        <tr>
+            <td><a href="{% url 'inquiry_detail' inq.pk %}">{{ inq.subject }}</a></td>
+            <td><a href="{% url 'admin_user_detail' inq.user.pk %}">{{ inq.user.display_name }}</a></td>
+            <td class="status-{{ inq.status }}">{{ inq.get_status_display }}</td>
+            <td>{{ inq.operator_name|default:"-" }}</td>
+            <td>{{ inq.created_at|date:"Y/m/d H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">問い合わせがありません</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

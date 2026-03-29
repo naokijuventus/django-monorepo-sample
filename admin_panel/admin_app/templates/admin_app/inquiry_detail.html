@@ -1,0 +1,25 @@
+{% extends "admin_app/base.html" %}
+{% block title %}問い合わせ詳細{% endblock %}
+{% block content %}
+<h1>{{ inquiry.subject }}</h1>
+<dl class="info-grid">
+    <dt>ユーザー</dt><dd><a href="{% url 'admin_user_detail' inquiry.user.pk %}">{{ inquiry.user.display_name }}</a></dd>
+    <dt>ステータス</dt><dd class="status-{{ inquiry.status }}">{{ inquiry.get_status_display }}</dd>
+    <dt>受付日時</dt><dd>{{ inquiry.created_at|date:"Y/m/d H:i" }}</dd>
+</dl>
+<h2>問い合わせ内容</h2>
+<p style="background: #f9f9f9; padding: 15px; border-radius: 4px;">{{ inquiry.body }}</p>
+<h2>対応</h2>
+<form method="post">
+    {% csrf_token %}
+    <label>ステータス</label>
+    <select name="status">
+        {% for value, label in status_choices %}
+        <option value="{{ value }}" {% if inquiry.status == value %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <label>対応者</label><input type="text" name="operator_name" value="{{ inquiry.operator_name }}">
+    <label>対応メモ</label><textarea name="note" rows="5">{{ inquiry.note }}</textarea>
+    <button type="submit" class="btn btn-success">保存</button>
+</form>
+{% endblock %}
